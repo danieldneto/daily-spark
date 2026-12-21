@@ -3,21 +3,9 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        SITE_URL: "${SITE_URL:-https://dailyspark.opencaramelo.com}"
     container_name: daily-spark
     ports:
-      - "${PORT:-42913}:42913"
-    environment:
-      PORT: "42913"
-      DB_PATH: "/app/data/dailyspark.db"
-      # Opcional: preencha para envio real de e-mails via SMTP
-      SMTP_HOST: "${SMTP_HOST:-}"
-      SMTP_PORT: "${SMTP_PORT:-587}"
-      SMTP_USER: "${SMTP_USER:-}"
-      SMTP_PASS: "${SMTP_PASS:-}"
-      SMTP_FROM: "${SMTP_FROM:-noreply@dailyspark.local}"
-    volumes:
-      - dailyspark_data:/app/data
+      - "${PORT:-8080}:8080"
     restart: unless-stopped
-
-volumes:
-  dailyspark_data:
