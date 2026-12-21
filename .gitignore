@@ -5,7 +5,7 @@ backend/target/
 *.iml
 
 # SQLite
-data/
+/data/
 backend/data/
 *.db
 
