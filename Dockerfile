@@ -7,7 +7,7 @@ COPY frontend/ ./
 RUN npm run build
 
 # Stage 2: Build Java 17 + Spring Boot
-FROM maven:3.9-eclipse-temurin-17-alpine AS backend-builder
+FROM maven:3.9-eclipse-temurin-17 AS backend-builder
 WORKDIR /app/backend
 COPY backend/pom.xml ./
 RUN mvn -B dependency:go-offline
@@ -15,18 +15,18 @@ COPY backend/src ./src
 COPY --from=frontend-builder /app/frontend/dist ./src/main/resources/static
 RUN mvn -B clean package -DskipTests
 
-# Stage 3: Runtime enxuto com JRE 17 + SQLite
-FROM eclipse-temurin:17-jre-alpine AS runtime
-ENV PORT=8080 \
+# Stage 3: Runtime enxuto com JRE 17 + SQLite (suporte multi-arch amd64/arm64)
+FROM eclipse-temurin:17-jre AS runtime
+ENV PORT=42913 \
     DB_PATH=/app/data/dailyspark.db
 WORKDIR /app
-RUN addgroup -S appgroup && adduser -S appuser -G appgroup \
+RUN groupadd -r appgroup && useradd -r -g appgroup appuser \
     && mkdir -p /app/data \
     && chown -R appuser:appgroup /app
 COPY --from=backend-builder /app/backend/target/daily-spark-*.jar /app/app.jar
 USER appuser
-EXPOSE 8080
+EXPOSE 42913
 VOLUME ["/app/data"]
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
-    CMD wget -qO- http://127.0.0.1:8080/api/health >/dev/null || exit 1
+    CMD curl -fsS http://127.0.0.1:${PORT}/api/health >/dev/null || exit 1
 ENTRYPOINT ["java", "-jar", "/app/app.jar"]

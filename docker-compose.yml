@@ -5,9 +5,9 @@ services:
       dockerfile: Dockerfile
     container_name: daily-spark
     ports:
-      - "${PORT:-8080}:8080"
+      - "${PORT:-42913}:42913"
     environment:
-      PORT: "8080"
+      PORT: "42913"
       DB_PATH: "/app/data/dailyspark.db"
       # Opcional: preencha para envio real de e-mails via SMTP
       SMTP_HOST: "${SMTP_HOST:-}"

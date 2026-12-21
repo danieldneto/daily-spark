@@ -1,0 +1,11 @@
+.git/
+.gitignore
+.DS_Store
+backend/target/
+backend/data/
+data/
+frontend/node_modules/
+frontend/dist/
+*.db
+*.log
+README.md
