@@ -7,5 +7,5 @@ services:
         SITE_URL: "${SITE_URL:-https://dailyspark.opencaramelo.com}"
     container_name: daily-spark
     ports:
-      - "${PORT:-8080}:8080"
+      - "${PORT:-18472}:8080"
     restart: unless-stopped
