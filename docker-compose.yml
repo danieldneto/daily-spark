@@ -1,0 +1,23 @@
+services:
+  daily-spark:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: daily-spark
+    ports:
+      - "${PORT:-8080}:8080"
+    environment:
+      PORT: "8080"
+      DB_PATH: "/app/data/dailyspark.db"
+      # Opcional: preencha para envio real de e-mails via SMTP
+      SMTP_HOST: "${SMTP_HOST:-}"
+      SMTP_PORT: "${SMTP_PORT:-587}"
+      SMTP_USER: "${SMTP_USER:-}"
+      SMTP_PASS: "${SMTP_PASS:-}"
+      SMTP_FROM: "${SMTP_FROM:-noreply@dailyspark.local}"
+    volumes:
+      - dailyspark_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  dailyspark_data:
